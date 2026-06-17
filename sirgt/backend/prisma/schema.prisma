@@ -1,0 +1,192 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CLIENTE
+  OPERADOR
+  ADMINISTRADOR
+}
+
+enum ReservationStatus {
+  PENDIENTE
+  CONFIRMADA
+  CANCELADA
+  COMPLETADA
+}
+
+enum PaymentStatus {
+  PENDIENTE
+  VALIDADO
+  RECHAZADO
+  REEMBOLSADO
+}
+
+enum TicketStatus {
+  ABIERTO
+  ASIGNADO
+  RESUELTO
+  CERRADO
+}
+
+enum TicketPriority {
+  BAJA
+  MEDIA
+  ALTA
+  CRITICA
+}
+
+model Usuario {
+  id                  String   @id @default(uuid()) @db.Uuid
+  email               String   @unique
+  password            String
+  nombre              String
+  apellido            String
+  documento           String
+  telefono            String
+  direccion           String?
+  role                Role     @default(CLIENTE)
+  activo              Boolean  @default(true)
+  mfaEnabled          Boolean  @default(false)
+  mfaSecret           String?
+  resetPasswordToken  String?
+  resetPasswordExpires DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  reservas Reserva[]
+  ticketsCreados  Ticket[]     @relation("TicketUsuario")
+  ticketsAsignados Ticket[]   @relation("TicketAsignado")
+  comentarios ComentarioTicket[]
+  notificaciones Notificacion[]
+  cliente Cliente?
+
+  @@map("usuarios")
+}
+
+model Cliente {
+  id        String   @id @default(uuid()) @db.Uuid
+  nombre    String
+  apellido  String
+  email     String
+  telefono  String
+  documento String
+  direccion String?
+  usuarioId String?  @unique @db.Uuid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  usuario  Usuario? @relation(fields: [usuarioId], references: [id])
+  reservas Reserva[]
+
+  @@map("clientes")
+}
+
+model Tour {
+  id          String   @id @default(uuid()) @db.Uuid
+  titulo      String
+  descripcion String
+  duracion    String
+  precio      Float
+  capacidad   Int
+  incluye     String[]
+  noIncluye   String[]
+  imagen      String?
+  destino     String
+  categoria   String?
+  publicado   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  reservas Reserva[]
+
+  @@map("tours")
+}
+
+model Reserva {
+  id            String            @id @default(uuid()) @db.Uuid
+  tourId        String            @db.Uuid
+  usuarioId     String            @db.Uuid
+  clienteId     String?           @db.Uuid
+  fechaViaje    DateTime
+  participantes Int
+  montoTotal    Float
+  notas         String?
+  estado        ReservationStatus @default(PENDIENTE)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  tour    Tour    @relation(fields: [tourId], references: [id])
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
+  cliente Cliente? @relation(fields: [clienteId], references: [id])
+  pagos   Pago[]
+
+  @@map("reservas")
+}
+
+model Pago {
+  id            String        @id @default(uuid()) @db.Uuid
+  reservaId     String        @db.Uuid
+  monto         Float
+  metodoPago    String
+  referencia    String?
+  comprobante   String?
+  estado        PaymentStatus @default(PENDIENTE)
+  observaciones String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  reserva Reserva @relation(fields: [reservaId], references: [id])
+
+  @@map("pagos")
+}
+
+model Ticket {
+  id          String        @id @default(uuid()) @db.Uuid
+  asunto      String
+  descripcion String
+  prioridad   TicketPriority @default(MEDIA)
+  estado      TicketStatus  @default(ABIERTO)
+  usuarioId   String        @db.Uuid
+  asignadoAId String?       @db.Uuid
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  usuario    Usuario            @relation("TicketUsuario", fields: [usuarioId], references: [id])
+  asignadoA  Usuario?           @relation("TicketAsignado", fields: [asignadoAId], references: [id])
+  comentarios ComentarioTicket[]
+
+  @@map("tickets")
+}
+
+model ComentarioTicket {
+  id        String   @id @default(uuid()) @db.Uuid
+  ticketId  String   @db.Uuid
+  usuarioId String   @db.Uuid
+  contenido String
+  createdAt DateTime @default(now())
+
+  ticket  Ticket  @relation(fields: [ticketId], references: [id])
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
+
+  @@map("comentarios_ticket")
+}
+
+model Notificacion {
+  id        String   @id @default(uuid()) @db.Uuid
+  usuarioId String   @db.Uuid
+  titulo    String
+  mensaje   String
+  leido     Boolean  @default(false)
+  tipo      String?
+  createdAt DateTime @default(now())
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
+
+  @@map("notificaciones")
+}

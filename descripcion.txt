@@ -1,0 +1,505 @@
+# Sistema Integrado de Reservas y Gestión Turística (SIRGT)
+
+## 1. Descripción General
+
+El Sistema Integrado de Reservas y Gestión Turística (SIRGT) es una plataforma web desarrollada para gestionar de forma centralizada las operaciones de una empresa turística.
+
+La plataforma permitirá:
+
+* Gestión de paquetes turísticos.
+* Gestión de clientes.
+* Gestión de reservas.
+* Gestión de pagos.
+* Gestión de incidencias.
+* Gestión de reportes.
+* Gestión de indicadores (KPIs).
+* Sistema de notificaciones.
+* Integración con sistema contable externo.
+
+---
+
+# 2. Objetivos del Sistema
+
+## Objetivo General
+
+Implementar una plataforma web moderna que permita administrar todo el ciclo de reservas turísticas desde una única aplicación.
+
+## Objetivos Específicos
+
+* Eliminar procesos manuales.
+* Centralizar información.
+* Reducir errores operativos.
+* Mejorar la experiencia del cliente.
+* Facilitar el monitoreo de operaciones.
+* Proporcionar métricas para la toma de decisiones.
+
+---
+
+# 3. Alcance
+
+Incluye:
+
+* Portal público.
+* Portal de clientes.
+* Panel administrativo.
+* Gestión de usuarios.
+* Gestión de roles.
+* Gestión de reservas.
+* Gestión de pagos.
+* Gestión de tickets.
+* Dashboard de indicadores.
+
+No incluye:
+
+* Aplicación móvil.
+* Pasarela de pago real.
+* Integración con sistemas gubernamentales.
+
+---
+
+# 4. Tecnologías del Proyecto
+
+## Frontend
+
+* React 19
+* Vite
+* TypeScript
+* Tailwind CSS
+* React Router
+* Axios
+* React Hook Form
+* Zod
+* Chart.js
+
+---
+
+## Backend
+
+* Node.js
+* Express
+* TypeScript
+* Prisma ORM
+* JWT
+* Bcrypt
+* Multer
+* Nodemailer
+
+---
+
+## Base de Datos
+
+* PostgreSQL
+
+---
+
+## Infraestructura
+
+* GitHub
+* GitHub Actions
+
+---
+
+# 5. Diseño Visual
+
+## Tema
+
+Únicamente Light Theme.
+
+No se implementará Dark Theme.
+
+---
+
+## Colores
+
+### Primario
+
+```css
+#2563EB
+```
+
+### Secundario
+
+```css
+#0EA5E9
+```
+
+### Fondo
+
+```css
+#FFFFFF
+```
+
+### Fondo Secundario
+
+```css
+#F8FAFC
+```
+
+### Texto Principal
+
+```css
+#0F172A
+```
+
+### Texto Secundario
+
+```css
+#64748B
+```
+
+### Éxito
+
+```css
+#22C55E
+```
+
+### Advertencia
+
+```css
+#F59E0B
+```
+
+### Error
+
+```css
+#EF4444
+```
+
+---
+
+# 6. Arquitectura General
+
+```text
+Cliente
+   |
+   v
+React Frontend
+   |
+   v
+REST API
+   |
+   v
+Node + Express
+   |
+   v
+Prisma ORM
+   |
+   v
+PostgreSQL
+```
+
+---
+
+# 7. Roles
+
+## Cliente
+
+Puede:
+
+* Registrarse.
+* Iniciar sesión.
+* Reservar tours.
+* Consultar reservas.
+* Ver historial.
+
+---
+
+## Operador
+
+Puede:
+
+* Gestionar reservas.
+* Gestionar clientes.
+* Gestionar tickets.
+
+---
+
+## Administrador
+
+Puede:
+
+* Gestionar usuarios.
+* Gestionar roles.
+* Gestionar reportes.
+* Gestionar KPIs.
+* Configurar sistema.
+
+---
+
+# 8. Módulos
+
+## M01 - Autenticación
+
+Funciones:
+
+* Registro.
+* Login.
+* Logout.
+* Recuperar contraseña.
+* MFA.
+* Gestión de sesiones.
+
+---
+
+## M02 - Gestión de Usuarios
+
+Funciones:
+
+* Crear usuario.
+* Editar usuario.
+* Eliminar usuario.
+* Asignar roles.
+
+---
+
+## M03 - Gestión de Clientes
+
+Funciones:
+
+* Registrar cliente.
+* Editar cliente.
+* Historial.
+
+---
+
+## M04 - Gestión de Tours
+
+Funciones:
+
+* Crear tour.
+* Editar tour.
+* Eliminar tour.
+* Publicar tour.
+
+---
+
+## M05 - Reservas
+
+Funciones:
+
+* Crear reserva.
+* Confirmar reserva.
+* Cancelar reserva.
+* Consultar reserva.
+
+---
+
+## M06 - Pagos
+
+Funciones:
+
+* Registrar pago.
+* Validar pago.
+* Consultar pagos.
+
+---
+
+## M07 - Notificaciones
+
+Funciones:
+
+* Correo electrónico.
+* Confirmaciones.
+* Alertas.
+
+---
+
+## M08 - Mesa de Ayuda
+
+Funciones:
+
+* Crear ticket.
+* Asignar ticket.
+* Resolver ticket.
+* Cerrar ticket.
+
+---
+
+## M09 - Dashboard
+
+Funciones:
+
+* KPIs.
+* Gráficos.
+* Reportes.
+
+---
+
+# 9. Estructura del Repositorio
+
+```text
+sirgt/
+|
+├── frontend/
+│
+├── backend/
+│
+├── database/
+│
+├── docs/
+│
+├── .github/
+│   └── workflows/
+│
+└── README.md
+```
+
+---
+
+# 10. Flujo de Desarrollo
+
+```text
+Feature Branch
+      |
+      v
+Pull Request
+      |
+      v
+Code Review
+      |
+      v
+GitHub Actions
+      |
+      v
+Merge
+```
+
+---
+
+# 11. Estrategia Git
+
+## Main
+
+Producción.
+
+## Develop
+
+Desarrollo.
+
+## Feature
+
+Nuevas funcionalidades.
+
+Formato:
+
+```text
+feature/modulo-reservas
+feature/modulo-pagos
+feature/modulo-reportes
+```
+
+---
+
+# 12. GitHub Actions
+
+Se utilizará para:
+
+* Build Frontend.
+* Build Backend.
+* Ejecución de Tests.
+* Validación TypeScript.
+* Validación ESLint.
+* Despliegue automático.
+
+Pipeline:
+
+```text
+Push
+ |
+ v
+Install
+ |
+ v
+Lint
+ |
+ v
+Tests
+ |
+ v
+Build
+ |
+ v
+Deploy
+```
+
+---
+
+# 13. Criterios de Calidad
+
+## Cobertura
+
+Mínimo:
+
+```text
+80%
+```
+
+---
+
+## Tiempo de Respuesta
+
+Máximo:
+
+```text
+3 segundos
+```
+
+---
+
+## Disponibilidad
+
+Mínimo:
+
+```text
+99%
+```
+
+---
+
+# 14. Seguridad
+
+* JWT.
+* HTTPS.
+* MFA.
+* Bcrypt.
+* Control RBAC.
+* Validación de entradas.
+* Protección XSS.
+* Protección CSRF.
+* Protección SQL Injection.
+
+---
+
+# 15. Entregables
+
+## Fase 1
+
+Análisis.
+
+## Fase 2
+
+Diseño.
+
+## Fase 3
+
+Base de datos.
+
+## Fase 4
+
+Backend.
+
+## Fase 5
+
+Frontend.
+
+## Fase 6
+
+Pruebas.
+
+## Fase 7
+
+Despliegue.
+
+## Fase 8
+
+Documentación Final.
