@@ -1,0 +1,57 @@
+services:
+  - type: web
+    name: sirgt-backend
+    env: node
+    region: ohio
+    rootDir: sirgt/backend
+    buildCommand: npm install && npm run build && npx prisma generate && npx prisma migrate deploy && npx prisma db seed
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sirgt-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        fromService:
+          name: sirgt-frontend
+          type: static_site
+          property: url
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: JWT_EXPIRES_IN
+        value: 24h
+      - key: JWT_REFRESH_EXPIRES_IN
+        value: 7d
+
+  - type: static_site
+    name: sirgt-frontend
+    env: node
+    region: ohio
+    rootDir: sirgt/frontend
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          name: sirgt-backend
+          type: web
+          property: url
+          path: /api
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+databases:
+  - name: sirgt-db
+    region: ohio
+    plan: free
+    databaseName: sirgt
+    ipAllowList: []

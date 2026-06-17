@@ -83,8 +83,11 @@ async function main() {
     },
   ];
 
-  for (const tour of tours) {
-    await prisma.tour.create({ data: tour });
+  const existingTours = await prisma.tour.count();
+  if (existingTours === 0) {
+    for (const tour of tours) {
+      await prisma.tour.create({ data: tour });
+    }
   }
 
   console.log('Seed completado exitosamente');
